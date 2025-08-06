@@ -1,5 +1,7 @@
+
 "use client";
 
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,6 +19,16 @@ interface NoteListProps {
   searchTerm: string;
   setSearchTerm: (term: string) => void;
   sidebarTrigger: React.ReactNode;
+}
+
+function NoteTime({ date }: { date: string }) {
+    const [timeAgo, setTimeAgo] = useState('');
+
+    useEffect(() => {
+        setTimeAgo(formatDistanceToNow(new Date(date), { addSuffix: true }));
+    }, [date]);
+
+    return <>{timeAgo}</>;
 }
 
 export function NoteList({ notes, selectedNoteId, onSelectNote, onCreateNote, searchTerm, setSearchTerm, sidebarTrigger }: NoteListProps) {
@@ -57,7 +69,7 @@ export function NoteList({ notes, selectedNoteId, onSelectNote, onCreateNote, se
                 <CardHeader className="p-4">
                   <CardTitle className="text-base font-headline truncate">{note.title}</CardTitle>
                   <CardDescription className="text-xs text-muted-foreground">
-                    {formatDistanceToNow(new Date(note.updatedAt), { addSuffix: true })}
+                    <NoteTime date={note.updatedAt} />
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="p-4 pt-0">

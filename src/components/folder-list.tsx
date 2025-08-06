@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -8,6 +9,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Input } from '@/components/ui/input';
 import { Folder, FolderPlus, Trash2 } from 'lucide-react';
 import type { Folder as FolderType } from '@/lib/types';
+import { cn } from '@/lib/utils';
 
 interface FolderListProps {
   folders: FolderType[];
@@ -37,36 +39,35 @@ export function FolderList({ folders, selectedFolderId, onSelectFolder, onCreate
       <SidebarContent className="p-2">
         <SidebarMenu>
           {folders.map(folder => (
-            <SidebarMenuItem key={folder.id} className="group/item">
-              <SidebarMenuButton
-                onClick={() => onSelectFolder(folder.id)}
-                isActive={selectedFolderId === folder.id}
-                className="justify-between"
-              >
-                <div className="flex items-center gap-2">
-                   <Folder size={16} />
-                   <span>{folder.name}</span>
+             <SidebarMenuItem key={folder.id} className="group/item">
+                <div className={cn(
+                    "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-none ring-sidebar-ring transition-[width,height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 h-8 font-normal justify-between",
+                    selectedFolderId === folder.id ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground" : ""
+                )}>
+                  <button onClick={() => onSelectFolder(folder.id)} className="flex items-center gap-2 flex-grow h-full">
+                    <Folder size={16} />
+                    <span>{folder.name}</span>
+                  </button>
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                      <Button variant="ghost" size="icon" className="h-6 w-6 opacity-0 group-hover/item:opacity-100" onClick={(e) => e.stopPropagation()}>
+                        <Trash2 size={14} className="text-destructive" />
+                      </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                          This action will permanently delete the "{folder.name}" folder and all notes inside it.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction onClick={() => onDeleteFolder(folder.id)} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
                 </div>
-                <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <Button variant="ghost" size="icon" className="h-6 w-6 opacity-0 group-hover/item:opacity-100" onClick={(e) => e.stopPropagation()}>
-                      <Trash2 size={14} className="text-destructive" />
-                    </Button>
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                    <AlertDialogHeader>
-                      <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                      <AlertDialogDescription>
-                        This action will permanently delete the "{folder.name}" folder and all notes inside it.
-                      </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>Cancel</AlertDialogCancel>
-                      <AlertDialogAction onClick={() => onDeleteFolder(folder.id)} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
-              </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>

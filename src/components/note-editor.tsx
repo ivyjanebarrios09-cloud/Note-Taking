@@ -210,18 +210,3 @@ export function NoteEditor({ note, onUpdateNote, onDeleteNote }: NoteEditorProps
     </div>
   );
 }
-// Add destructive-outline variant to button
-import { cva } from "class-variance-authority";
-const originalButtonVariants = require("@/components/ui/button").buttonVariants;
-const extendedButtonVariants = cva(originalButtonVariants.base, {
-  ...originalButtonVariants.config,
-  variants: {
-    ...originalButtonVariants.config.variants,
-    variant: {
-      ...originalButtonVariants.config.variants.variant,
-      "destructive-outline": "border border-destructive text-destructive bg-transparent hover:bg-destructive/10",
-    }
-  }
-});
-Button.variants = extendedButtonVariants;
-
